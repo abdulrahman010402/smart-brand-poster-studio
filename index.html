@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استوديو الهوية الموحدة الذكي | Smart Brand Poster & Asset Studio</title>
+  
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="أداة ويب تفاعلية ذكية وشاملة لتوليد وأتمتة بوسترات السوشيال ميديا بهوية بصرية موحدة، متوافقة مع كافة المقاسات وتصدير عالي الدقة باللغتين العربية والإنجليزية.">
+  <meta name="theme-color" content="#070b14">
+
+  <!-- Local Fonts: Arabic (Cairo, Tajawal, Almarai, Changa, Readex Pro) & Latin (Outfit, Inter, Montserrat) -->
+  <link rel="stylesheet" href="css/fonts.css?v=2.3">
+
+  <!-- Local Offline Tailwind CSS -->
+  <script src="libs/tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+
+  <!-- Local Offline High-Resolution Export Library -->
+  <script src="libs/html-to-image.min.js"></script>
+
+  <!-- Custom Dark & Light Theme Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=2.3">
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+  <!-- Top Studio Navigation Bar -->
+  <header class="h-16 px-5 glass-panel border-b flex items-center justify-between flex-shrink-0 z-30">
+    <!-- Brand Identity Logo & Name -->
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20 text-white font-black text-xl flex-shrink-0">
+        ⚡
+      </div>
+      <div>
+        <h1 class="font-black text-base sm:text-lg tracking-wide flex items-center gap-2">
+          <span data-i18n="appTitle">استوديو الهوية الموحدة الذكي</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-500 border border-sky-500/30" data-i18n="versionBadge">V2.0 PRO</span>
+        </h1>
+        <p class="text-[11px] opacity-75 font-medium hidden sm:block" data-i18n="appTagline">Set Once, Generate Forever</p>
+      </div>
+    </div>
+
+    <!-- Quick Aspect Ratio Selector (Top Center) -->
+    <div class="hidden xl:flex items-center gap-1 p-1 rounded-2xl border" id="top-quick-aspects">
+      <button data-aspect-ratio="4:5" class="px-3 py-1 rounded-xl text-xs font-bold transition flex items-center gap-1" onclick="window.posterStudio?.setAspectRatio('4:5')">
+        <span>بوستر (4:5)</span>
+      </button>
+      <button data-aspect-ratio="1:1" class="px-3 py-1 rounded-xl text-xs font-bold transition flex items-center gap-1" onclick="window.posterStudio?.setAspectRatio('1:1')">
+        <span>مربع (1:1)</span>
+      </button>
+      <button data-aspect-ratio="9:16" class="px-3 py-1 rounded-xl text-xs font-bold transition flex items-center gap-1" onclick="window.posterStudio?.setAspectRatio('9:16')">
+        <span>ستوري (9:16)</span>
+      </button>
+      <button data-aspect-ratio="16:9" class="px-3 py-1 rounded-xl text-xs font-bold transition flex items-center gap-1" onclick="window.posterStudio?.setAspectRatio('16:9')">
+        <span>غلاف (16:9)</span>
+      </button>
+      <button data-aspect-ratio="3:1" class="px-3 py-1 rounded-xl text-xs font-bold transition flex items-center gap-1" onclick="window.posterStudio?.setAspectRatio('3:1')">
+        <span>تويتر (3:1)</span>
+      </button>
+      <button data-aspect-ratio="1:1-circle" class="px-3 py-1 rounded-xl text-xs font-bold transition flex items-center gap-1" onclick="window.posterStudio?.setAspectRatio('1:1-circle')">
+        <span>بروفايل</span>
+      </button>
+    </div>
+
+    <!-- Right Controls: Language, Theme, Scale & Exports -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      
+      <!-- Theme Switcher (Dark / Light) -->
+      <button id="btn-toggle-theme" class="px-3 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition btn-press" title="التبديل بين الوضع الداكن والفاتح">
+        <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+        <span class="hidden md:inline" data-i18n="themeToggleDark">نهاري</span>
+      </button>
+
+      <!-- Language Switcher (AR / EN) -->
+      <button id="btn-toggle-lang" class="px-3 py-1.5 rounded-xl text-sky-500 text-xs font-black border transition btn-press" title="Switch Language">
+        English
+      </button>
+
+      <!-- Save Preset -->
+      <button id="btn-save-preset" class="hidden sm:flex px-3 py-1.5 rounded-xl text-xs font-bold border items-center gap-1.5 transition btn-press">
+        <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <span data-i18n="savePresetBtn">حفظ كمفضلة</span>
+      </button>
+
+      <!-- Export Resolution Multiplier -->
+      <div class="hidden lg:flex items-center gap-1 text-xs font-bold">
+        <select id="export-scale-select" class="px-2 py-1.5 rounded-xl border text-xs font-mono font-bold focus:border-sky-400">
+          <option value="1">1x Standard</option>
+          <option value="2" selected>2x Ultra HD</option>
+          <option value="3">3x 300DPI Print</option>
+        </select>
+      </div>
+
+      <!-- Export Buttons -->
+      <div class="flex items-center gap-1 bg-gradient-to-r from-sky-500 to-blue-600 p-0.5 rounded-xl shadow-lg shadow-sky-500/25">
+        <button id="btn-export-png" class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-black flex items-center gap-1.5 transition btn-press">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span data-i18n="exportPngBtn">تصدير PNG</span>
+        </button>
+        <button id="btn-export-jpg" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition btn-press" title="JPG Export">
+          <span>JPG</span>
+        </button>
+        <button id="btn-export-webp" class="px-2 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white text-[11px] font-bold transition btn-press" title="WebP Export">
+          <span>WebP</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Studio Workspace (Split 35% Panel | 65% Live Canvas) -->
+  <main class="flex-1 flex overflow-hidden relative" id="app-container">
+
+    <!-- Right Panel: Controls & Inputs (35%) -->
+    <aside id="sidebar-panel" class="w-full md:w-[430px] lg:w-[460px] flex-shrink-0 border-l flex flex-col z-20 glass-panel">
+      
+      <!-- Studio Tabs Navigation -->
+      <nav class="p-2 border-b grid grid-cols-4 gap-1.5" aria-label="Studio Tabs">
+        <button data-tab-target="content" class="px-2 py-2 rounded-xl text-xs font-bold transition flex flex-col items-center gap-1 active">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          <span data-i18n="tabContent">المحتوى</span>
+        </button>
+
+        <button data-tab-target="templates" class="px-2 py-2 rounded-xl text-xs font-bold transition flex flex-col items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+          <span data-i18n="tabTemplates">القالب والمقاس</span>
+        </button>
+
+        <button data-tab-target="brand" class="px-2 py-2 rounded-xl text-xs font-bold transition flex flex-col items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+          <span data-i18n="tabBrand">الهوية الثابتة</span>
+        </button>
+
+        <button data-tab-target="presets" class="px-2 py-2 rounded-xl text-xs font-bold transition flex flex-col items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+          <span data-i18n="tabPresets">المحفوظات</span>
+        </button>
+      </nav>
+
+      <!-- Scrollable Tab Content Panels -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+
+        <!-- ==========================================
+             TAB 1: POSTER CONTENT & IMAGE CONTROLS
+             ========================================== -->
+        <div id="tab-content-content" class="tab-content active space-y-6">
+
+          <!-- State Isolation Quick Reset Action -->
+          <div class="flex items-center justify-between pb-3 border-b">
+            <div>
+              <h3 class="font-bold text-sm" data-i18n="currentContentTitle">محتوى البوستر الحالي</h3>
+              <p class="text-[11px] opacity-75" data-i18n="currentContentSub">يتحدث البوستر مباشرة مع كل حرف تدخله</p>
+            </div>
+            <button id="btn-reset-dynamic" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 text-xs font-bold border border-rose-500/30 flex items-center gap-1.5 transition btn-press">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              <span data-i18n="resetDynamicBtn">تفريغ الحقول</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Text Inputs (Rendered by JS based on template) -->
+          <div id="dynamic-fields-container"></div>
+
+          <!-- Smart Image Uploader & Controls Section -->
+          <div class="pt-4 border-t space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+                <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span data-i18n="imageSectionTitle">صورة التصميم والتحكم المتقدم</span>
+              </h4>
+              <button id="reset-image-controls-btn" class="text-[11px] opacity-75 hover:text-sky-500 transition" data-i18n="resetImageBtn">إعادة ضبط</button>
+            </div>
+
+            <!-- Upload / Drop Zone -->
+            <div id="image-drop-zone" class="relative border-2 border-dashed rounded-2xl p-5 text-center cursor-pointer transition group">
+              <input type="file" id="main-image-input" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer z-10" />
+              <div class="flex flex-col items-center gap-2 pointer-events-none">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center transition border opacity-80 group-hover:scale-105">
+                  <svg class="w-5 h-5 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                </div>
+                <p class="text-xs font-bold" data-i18n="dropZoneTitle">اسحب وأفلت الصورة هنا أو انقر للاختيار</p>
+                <p class="text-[11px] opacity-70" data-i18n="dropZoneSub">يدعم اللصق المباشر من الحافظة (Ctrl + V)</p>
+              </div>
+            </div>
+
+            <!-- Transformation Sliders -->
+            <div class="space-y-3 p-4 rounded-2xl border">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span data-i18n="zoomLabel">التكبير / التصغير (Zoom)</span>
+                  <span id="image-zoom-val" class="text-sky-500 font-bold">1.0x</span>
+                </div>
+                <input type="range" id="image-zoom-slider" min="0.2" max="4.0" step="0.05" value="1.0" class="w-full accent-sky-500 h-1.5 rounded-lg cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span data-i18n="panXLabel">التحريك الأفقي (Pan X)</span>
+                  <span id="image-pan-x-val" class="text-sky-500 font-bold">0px</span>
+                </div>
+                <input type="range" id="image-pan-x-slider" min="-400" max="400" step="5" value="0" class="w-full accent-sky-500 h-1.5 rounded-lg cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span data-i18n="panYLabel">التحريك العمودي (Pan Y)</span>
+                  <span id="image-pan-y-val" class="text-sky-500 font-bold">0px</span>
+                </div>
+                <input type="range" id="image-pan-y-slider" min="-400" max="400" step="5" value="0" class="w-full accent-sky-500 h-1.5 rounded-lg cursor-pointer" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <span data-i18n="rotateLabel">تدوير الصورة (Rotate)</span>
+                  <span id="image-rotate-val" class="text-sky-500 font-bold">0°</span>
+                </div>
+                <input type="range" id="image-rotate-slider" min="-180" max="180" step="5" value="0" class="w-full accent-sky-500 h-1.5 rounded-lg cursor-pointer" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div>
+                  <div class="flex justify-between text-[11px] font-semibold opacity-80 mb-1">
+                    <span data-i18n="brightnessLabel">السطوع</span>
+                    <span id="image-brightness-val" class="text-sky-500 font-bold">100%</span>
+                  </div>
+                  <input type="range" id="image-brightness-slider" min="50" max="150" step="5" value="100" class="w-full accent-sky-500 h-1.5 rounded-lg cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11px] font-semibold opacity-80 mb-1">
+                    <span data-i18n="contrastLabel">التباين</span>
+                    <span id="image-contrast-val" class="text-sky-500 font-bold">100%</span>
+                  </div>
+                  <input type="range" id="image-contrast-slider" min="50" max="150" step="5" value="100" class="w-full accent-sky-500 h-1.5 rounded-lg cursor-pointer" />
+                </div>
+              </div>
+
+              <div class="pt-3 border-t grid grid-cols-2 gap-2">
+                <button id="btn-flip-h" class="p-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                  <span data-i18n="flipHLabel">قلب أفقي</span> ⇄
+                </button>
+                <button id="btn-flip-v" class="p-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                  <span data-i18n="flipVLabel">قلب عمودي</span> ⇅
+                </button>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center text-xs pt-1">
+                <label class="flex items-center justify-center gap-1.5 cursor-pointer p-2 rounded-xl border">
+                  <input type="checkbox" id="image-fit-mode-toggle" class="accent-sky-500" checked />
+                  <span data-i18n="fitModeLabel">احتواء</span>
+                </label>
+                <label class="flex items-center justify-center gap-1.5 cursor-pointer p-2 rounded-xl border">
+                  <input type="checkbox" id="image-shadow-toggle" class="accent-sky-500" checked />
+                  <span data-i18n="shadowLabel">ظل ناعم</span>
+                </label>
+                <label class="flex items-center justify-center gap-1.5 cursor-pointer p-2 rounded-xl border">
+                  <input type="checkbox" id="image-border-toggle" class="accent-sky-500" />
+                  <span data-i18n="borderLabel">إطار ملون</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 2: TEMPLATES & CANVAS SIZES
+             ========================================== -->
+        <div id="tab-content-templates" class="tab-content space-y-6">
+          <div>
+            <h3 class="font-bold text-sm mb-1" data-i18n="templatesTitle">أنماط القوالب الذكية</h3>
+            <p class="text-xs opacity-75 mb-3" data-i18n="templatesSub">اختر النمط المناسب لغرض تصميمك</p>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-3" id="category-chips-container">
+              <span class="category-chip active" data-category="all" data-i18n="allCategories">الكل</span>
+              <span class="category-chip" data-category="ecommerce" data-i18n="catEcommerce">تجارة</span>
+              <span class="category-chip" data-category="events" data-i18n="catEvents">فعاليات</span>
+              <span class="category-chip" data-category="personal" data-i18n="catPersonal">أعضاء</span>
+              <span class="category-chip" data-category="content" data-i18n="catContent">صناع محتوى</span>
+              <span class="category-chip" data-category="food" data-i18n="catFood">مطاعم</span>
+              <span class="category-chip" data-category="news" data-i18n="catNews">إعلانات</span>
+              <span class="category-chip" data-category="business" data-i18n="catBusiness">توظيف</span>
+            </div>
+
+            <div class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1" id="template-cards-container"></div>
+          </div>
+
+          <!-- Social Media Sizes -->
+          <div class="pt-4 border-t">
+            <h3 class="font-bold text-sm mb-1" data-i18n="sizesTitle">مقاسات منصات التواصل الاجتماعي</h3>
+            <p class="text-xs opacity-75 mb-3" data-i18n="sizesSub">إعادة توزيع وتكييف تلقائي دون تشويه أو قص نصوص</p>
+            
+            <div class="grid grid-cols-1 gap-2.5" id="aspect-ratio-buttons">
+              <button data-aspect-ratio="4:5" onclick="window.posterStudio?.setAspectRatio('4:5')" class="p-3 rounded-2xl border text-right flex items-center justify-between transition">
+                <div>
+                  <h4 class="font-bold text-sm">بوستر طولي (Portrait Post)</h4>
+                  <span class="text-xs opacity-70">1080×1350 px — Instagram & Feeds</span>
+                </div>
+                <span class="text-xs font-mono font-bold px-2 py-1 rounded">4:5</span>
+              </button>
+
+              <button data-aspect-ratio="1:1" onclick="window.posterStudio?.setAspectRatio('1:1')" class="p-3 rounded-2xl border text-right flex items-center justify-between transition">
+                <div>
+                  <h4 class="font-bold text-sm">منشور مربع (Square Post)</h4>
+                  <span class="text-xs opacity-70">1080×1080 px — Instagram, Facebook, LinkedIn</span>
+                </div>
+                <span class="text-xs font-mono font-bold px-2 py-1 rounded">1:1</span>
+              </button>
+
+              <button data-aspect-ratio="9:16" onclick="window.posterStudio?.setAspectRatio('9:16')" class="p-3 rounded-2xl border text-right flex items-center justify-between transition">
+                <div>
+                  <h4 class="font-bold text-sm">ستوري وريلز (Story & Reels)</h4>
+                  <span class="text-xs opacity-70">1080×1920 px — Instagram, TikTok, Snapchat, WhatsApp</span>
+                </div>
+                <span class="text-xs font-mono font-bold px-2 py-1 rounded">9:16</span>
+              </button>
+
+              <button data-aspect-ratio="16:9" onclick="window.posterStudio?.setAspectRatio('16:9')" class="p-3 rounded-2xl border text-right flex items-center justify-between transition">
+                <div>
+                  <h4 class="font-bold text-sm">غلاف وبنر عريض (Landscape Banner)</h4>
+                  <span class="text-xs opacity-70">1920×1080 px — YouTube, Twitter (X), Presentations</span>
+                </div>
+                <span class="text-xs font-mono font-bold px-2 py-1 rounded">16:9</span>
+              </button>
+
+              <button data-aspect-ratio="3:1" onclick="window.posterStudio?.setAspectRatio('3:1')" class="p-3 rounded-2xl border text-right flex items-center justify-between transition">
+                <div>
+                  <h4 class="font-bold text-sm">ترويسة تويتر (Twitter / X Header)</h4>
+                  <span class="text-xs opacity-70">1500×500 px — غلاف حساب منصة إكس</span>
+                </div>
+                <span class="text-xs font-mono font-bold px-2 py-1 rounded">3:1</span>
+              </button>
+
+              <button data-aspect-ratio="4:1" onclick="window.posterStudio?.setAspectRatio('4:1')" class="p-3 rounded-2xl border text-right flex items-center justify-between transition">
+                <div>
+                  <h4 class="font-bold text-sm">غلاف لينكدإن (LinkedIn Cover)</h4>
+                  <span class="text-xs opacity-70">1584×396 px — غلاف الصفحة الشخصية والشركات</span>
+                </div>
+                <span class="text-xs font-mono font-bold px-2 py-1 rounded">4:1</span>
+              </button>
+
+              <button data-aspect-ratio="2:3" onclick="window.posterStudio?.setAspectRatio('2:3')" class="p-3 rounded-2xl border text-right flex items-center justify-between transition">
+                <div>
+                  <h4 class="font-bold text-sm">بوستر بينتريست (Pinterest Pin)</h4>
+                  <span class="text-xs opacity-70">1000×1500 px — بوستر طولي للمنشورات البصرية</span>
+                </div>
+                <span class="text-xs font-mono font-bold px-2 py-1 rounded">2:3</span>
+              </button>
+
+              <button data-aspect-ratio="1:1-circle" onclick="window.posterStudio?.setAspectRatio('1:1-circle')" class="p-3 rounded-2xl border text-right flex items-center justify-between transition">
+                <div>
+                  <h4 class="font-bold text-sm">صورة بروفايل / لوجو (Avatar Circle)</h4>
+                  <span class="text-xs opacity-70">800×800 px — مع قناع دائري لمعاينة الصورة الرمزية</span>
+                </div>
+                <span class="text-xs font-mono font-bold px-2 py-1 rounded">Circle</span>
+              </button>
+            </div>
+
+            <!-- Custom Dimensions Row -->
+            <div class="mt-4 p-3.5 rounded-2xl border space-y-2.5">
+              <span class="text-xs font-bold block" data-i18n="customSizeLabel">أبعاد مخصصة (Custom Dimensions)</span>
+              <div class="grid grid-cols-2 gap-2">
+                <input type="number" id="custom-width-input" placeholder="العرض (px)" data-i18n-placeholder="customWidthPlaceholder" class="px-3 py-1.5 rounded-xl border text-xs" value="1200" />
+                <input type="number" id="custom-height-input" placeholder="الارتفاع (px)" data-i18n-placeholder="customHeightPlaceholder" class="px-3 py-1.5 rounded-xl border text-xs" value="630" />
+              </div>
+              <button id="btn-apply-custom-size" class="w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-black transition btn-press" data-i18n="applyCustomSizeBtn">
+                تطبيق المقاس المخصص
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 3: GLOBAL BRAND KIT
+             ========================================== -->
+        <div id="tab-content-brand" class="tab-content space-y-5">
+          <div class="flex items-center justify-between pb-3 border-b">
+            <div>
+              <h3 class="font-bold text-sm" data-i18n="brandTitle">إعدادات الهوية الثابتة</h3>
+              <p class="text-[11px] opacity-75" data-i18n="brandSub">تُحفظ في المتصفح وتُطبّق على جميع القوالب</p>
+            </div>
+            <button id="save-brand-kit-btn" class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-black transition btn-press" data-i18n="saveBrandBtn">
+              حفظ الهوية
+            </button>
+          </div>
+
+          <!-- Brand Logo Upload -->
+          <div>
+            <label class="block text-xs font-bold mb-1.5" data-i18n="brandLogoLabel">شعار الجهة أو المتجر (Logo)</label>
+            <div class="flex items-center gap-3">
+              <div class="w-16 h-16 rounded-2xl border flex items-center justify-center p-2 relative overflow-hidden flex-shrink-0">
+                <img id="logo-preview-img" src="" alt="Logo" class="max-w-full max-h-full object-contain hidden" />
+                <span class="text-[11px] opacity-60" id="no-logo-text" data-i18n="noLogoText">لا يوجد</span>
+              </div>
+              <div class="flex-1 space-y-1.5">
+                <input type="file" id="logo-file-input" accept="image/png,image/jpeg,image/webp" class="block w-full text-xs opacity-75 file:mr-0 file:ml-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-sky-500/10 file:text-sky-500 hover:file:bg-sky-500/20 cursor-pointer" />
+                <button id="remove-logo-btn" class="text-[11px] text-rose-500 hover:underline hidden" data-i18n="removeLogoBtn">إزالة الشعار</button>
+              </div>
+            </div>
+            <p class="text-[10px] opacity-60 mt-1" data-i18n="logoHelpText">يُفضل ملف PNG بخلفية شفافة (يُضغط تلقائياً لأقصى عرض 400px لضمان سرعة التخزين).</p>
+          </div>
+
+          <!-- Brand Name & Slogan -->
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="brandNameLabel">اسم العلامة التجارية / النادي</label>
+              <input type="text" id="brand-name-input" class="w-full px-3 py-2 rounded-xl border text-sm" placeholder="مثال: متجر النخبة" data-i18n-placeholder="brandNamePlaceholder" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1" data-i18n="brandSloganLabel">الشعار اللفظي (Slogan)</label>
+              <input type="text" id="brand-slogan-input" class="w-full px-3 py-2 rounded-xl border text-sm" placeholder="مثال: التميز والجودة في كل تفصيل" data-i18n-placeholder="brandSloganPlaceholder" />
+            </div>
+          </div>
+
+          <!-- Color Palette Pickers -->
+          <div class="space-y-3 pt-3 border-t">
+            <h4 class="font-bold text-xs" data-i18n="brandColorsTitle">ألوان الهوية المعتمدة</h4>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold opacity-80 mb-1" data-i18n="primaryColorLabel">اللون الأساسي (Primary)</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="primary-color-input" class="w-9 h-9 rounded-xl border-0 p-0 bg-transparent cursor-pointer" value="#1E3A8A" />
+                  <input type="text" id="primary-color-text" class="w-full px-2 py-1.5 rounded-lg border text-xs font-mono" value="#1E3A8A" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold opacity-80 mb-1" data-i18n="secondaryColorLabel">اللون الثانوي (Secondary)</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="secondary-color-input" class="w-9 h-9 rounded-xl border-0 p-0 bg-transparent cursor-pointer" value="#0284C7" />
+                  <input type="text" id="secondary-color-text" class="w-full px-2 py-1.5 rounded-lg border text-xs font-mono" value="#0284C7" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold opacity-80 mb-1" data-i18n="accentColorLabel">لون التمييز (Accent)</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="accent-color-input" class="w-9 h-9 rounded-xl border-0 p-0 bg-transparent cursor-pointer" value="#F59E0B" />
+                  <input type="text" id="accent-color-text" class="w-full px-2 py-1.5 rounded-lg border text-xs font-mono" value="#F59E0B" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold opacity-80 mb-1" data-i18n="bgColorLabel">لون الخلفية (Background)</label>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="bg-color-input" class="w-9 h-9 rounded-xl border-0 p-0 bg-transparent cursor-pointer" value="#FFFFFF" />
+                  <input type="text" id="bg-color-text" class="w-full px-2 py-1.5 rounded-lg border text-xs font-mono" value="#FFFFFF" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Typography Selector (Arabic & Latin Fonts) -->
+          <div class="pt-3 border-t">
+            <label class="block text-xs font-bold mb-1.5" data-i18n="fontFamilyLabel">الخط المعتمد (Typography)</label>
+            <select id="font-family-select" class="w-full px-3 py-2.5 rounded-xl border text-sm focus:border-sky-400">
+              <optgroup label="الخطوط العربية (Arabic Fonts)">
+                <option value="Cairo" style="font-family: 'Cairo'">خط كايـرو (Cairo) - عصري ومتوازن</option>
+                <option value="Tajawal" style="font-family: 'Tajawal'">خط تجــوال (Tajawal) - رسمي وأنيق</option>
+                <option value="Almarai" style="font-family: 'Almarai'">خط المـراعي (Almarai) - واضح وجذاب</option>
+                <option value="Changa" style="font-family: 'Changa'">خط تشانـغا (Changa) - بارز وجريء</option>
+                <option value="Readex Pro" style="font-family: 'Readex Pro'">خط ريـدكس برو (Readex Pro) - حديث</option>
+              </optgroup>
+              <optgroup label="English Fonts">
+                <option value="Outfit" style="font-family: 'Outfit'">Outfit - Modern Geometric</option>
+                <option value="Inter" style="font-family: 'Inter'">Inter - Clean UI Standard</option>
+                <option value="Montserrat" style="font-family: 'Montserrat'">Montserrat - Elegant Bold</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Fixed Footer Contact Info -->
+          <div class="space-y-3 pt-3 border-t">
+            <h4 class="font-bold text-xs" data-i18n="footerTitle">بيانات التذييل الثابتة (Footer)</h4>
+            <div>
+              <label class="block text-[11px] font-bold opacity-80 mb-1" data-i18n="phoneLabel">رقم الهاتف / واتساب</label>
+              <input type="text" id="contact-phone-input" class="w-full px-3 py-2 rounded-xl border text-sm dir-ltr text-right" placeholder="+966 50 000 0000" data-i18n-placeholder="phonePlaceholder" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold opacity-80 mb-1" data-i18n="socialLabel">معرف الحساب أو الرابط (Social Handle)</label>
+              <input type="text" id="social-handle-input" class="w-full px-3 py-2 rounded-xl border text-sm dir-ltr text-right" placeholder="@brand_studio" data-i18n-placeholder="socialPlaceholder" />
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             TAB 4: PRESETS & BACKUP MANAGER
+             ========================================== -->
+        <div id="tab-content-presets" class="tab-content space-y-6">
+          <div>
+            <h3 class="font-bold text-sm mb-1" data-i18n="presetsTitle">التصاميم والمسودات المفضلة</h3>
+            <p class="text-xs opacity-75 mb-3" data-i18n="presetsSub">استدعاء سريع لأي تصميم سابق للتعديل عليه</p>
+            <div id="presets-list-container" class="space-y-2.5"></div>
+          </div>
+
+          <!-- JSON Backup & Restore -->
+          <div class="pt-5 border-t space-y-3">
+            <h3 class="font-bold text-sm" data-i18n="backupTitle">النسخ الاحتياطي ونقل الإعدادات</h3>
+            <p class="text-xs opacity-75" data-i18n="backupSub">تصدير واستيراد ملف <code class="text-sky-500 font-bold">brand_backup.json</code> للحفاظ على هويتك وتصاميمك عند الانتقال لجهاز آخر.</p>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button id="btn-export-backup" class="px-3 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition btn-press">
+                <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span data-i18n="exportBackupBtn">تصدير نسخة JSON</span>
+              </button>
+
+              <label class="px-3 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer btn-press">
+                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span data-i18n="importBackupBtn">استيراد ملف JSON</span>
+                <input type="file" id="import-backup-input" accept=".json" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Left / Center: Interactive Live Workspace (65%) -->
+    <section class="flex-1 flex flex-col h-full relative overflow-hidden">
+      
+      <!-- Workspace Toolbar -->
+      <div class="h-12 px-6 glass-panel border-b flex items-center justify-between z-10">
+        <div class="flex items-center gap-4 text-xs font-medium">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-i18n="liveBadge">معاينة حية وتحديث فوري (60 FPS)</span>
+          </span>
+          <span class="hidden sm:inline opacity-30">|</span>
+          <button id="btn-toggle-safe-zones" class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-lg border transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+            <span data-i18n="safeZonesBtn">مناطق أمان الستوري</span>
+          </button>
+        </div>
+
+        <!-- Zoom Controls -->
+        <div class="flex items-center gap-2 px-2.5 py-1 rounded-xl border text-xs">
+          <button id="btn-zoom-out" class="w-6 h-6 rounded flex items-center justify-center font-bold transition" title="Zoom Out">−</button>
+          <span id="zoom-percent-display" class="font-mono text-sky-500 font-bold min-w-[42px] text-center">100%</span>
+          <button id="btn-zoom-in" class="w-6 h-6 rounded flex items-center justify-center font-bold transition" title="Zoom In">+</button>
+          <button id="btn-zoom-reset" class="px-1.5 py-0.5 rounded text-[10px] opacity-75 hover:opacity-100 transition" title="Fit Screen" data-i18n="zoomFitBtn">ملاءمة</button>
+        </div>
+      </div>
+
+      <!-- Live Canvas Workspace Viewport -->
+      <div class="flex-1 canvas-workspace overflow-hidden" id="canvas-workspace">
+        
+        <!-- Viewport wrapper scaled via CSS Transform Scale to fit screen perfectly -->
+        <div id="canvas-viewport-wrapper">
+          <!-- The real-dimension DOM poster canvas -->
+          <div id="poster-canvas"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Core Scripts -->
+  <script src="js/i18n.js?v=2.3"></script>
+  <script src="js/db.js?v=2.3"></script>
+  <script src="js/templates.js?v=2.3"></script>
+  <script src="js/export.js?v=2.3"></script>
+  <script src="js/app.js?v=2.3"></script>
+</body>
+</html>

@@ -1,0 +1,1060 @@
+/* ==========================================================================
+   Smart Brand Poster Studio - Unified Theme System & Canvas Styling
+   Supports: Dark Studio Mode + Clean Light Mode + RTL (Arabic) & LTR (English)
+   ========================================================================== */
+
+:root {
+  /* Dynamic Brand Kit Variables - overridden via JS */
+  --brand-primary: #1E3A8A;
+  --brand-secondary: #0284C7;
+  --brand-accent: #F59E0B;
+  --brand-bg: #FFFFFF;
+  --brand-text: #0F172A;
+  --brand-font: 'Cairo', sans-serif;
+  
+  /* Studio UI Theme Colors (Default: Dark Studio) */
+  --ui-bg-root: #070B14;
+  --ui-bg-panel: #0B1120;
+  --ui-surface: #10182B;
+  --ui-surface-hover: #1A2642;
+  --ui-surface-card: #0F172A;
+  --ui-surface-border: #1E293B;
+  --ui-border-subtle: rgba(255, 255, 255, 0.08);
+  --ui-text-primary: #F8FAFC;
+  --ui-text-secondary: #94A3B8;
+  --ui-text-dim: #64748B;
+  --ui-input-bg: #070B14;
+  --ui-input-border: #1E293B;
+  --ui-input-text: #F8FAFC;
+  --ui-accent: #38BDF8;
+  --ui-accent-glow: rgba(56, 189, 248, 0.25);
+  --canvas-dots: rgba(255, 255, 255, 0.06);
+}
+
+/* Light Studio UI Theme Mode Variables */
+html.light,
+html:not(.dark) body,
+body.light-theme {
+  --ui-bg-root: #F1F5F9;
+  --ui-bg-panel: #FFFFFF;
+  --ui-surface: #F8FAFC;
+  --ui-surface-hover: #E2E8F0;
+  --ui-surface-card: #FFFFFF;
+  --ui-surface-border: #E2E8F0;
+  --ui-border-subtle: #E2E8F0;
+  --ui-text-primary: #0F172A;
+  --ui-text-secondary: #475569;
+  --ui-text-dim: #94A3B8;
+  --ui-input-bg: #FFFFFF;
+  --ui-input-border: #CBD5E1;
+  --ui-input-text: #0F172A;
+  --ui-accent: #0284C7;
+  --ui-accent-glow: rgba(2, 132, 199, 0.15);
+  --canvas-dots: rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--brand-font), 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--ui-bg-root);
+  color: var(--ui-text-primary);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* LTR adjustments when English is active */
+html[dir="ltr"] body {
+  font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ui-bg-panel);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ui-surface-border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ui-accent);
+}
+
+/* Glassmorphism & Panel Classes */
+.glass-panel {
+  background: var(--ui-bg-panel) !important;
+  border-color: var(--ui-border-subtle) !important;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-card {
+  background: var(--ui-surface-card) !important;
+  border: 1px solid var(--ui-surface-border) !important;
+}
+
+/* Header & Aside Panels */
+header {
+  background: var(--ui-bg-panel) !important;
+  border-color: var(--ui-border-subtle) !important;
+  color: var(--ui-text-primary) !important;
+}
+
+aside#sidebar-panel,
+aside {
+  background-color: var(--ui-bg-panel) !important;
+  border-color: var(--ui-border-subtle) !important;
+  color: var(--ui-text-primary) !important;
+}
+
+aside nav {
+  background-color: var(--ui-surface) !important;
+  border-color: var(--ui-border-subtle) !important;
+}
+
+aside nav button {
+  color: var(--ui-text-secondary) !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+aside nav button:hover {
+  color: var(--ui-text-primary) !important;
+  background-color: var(--ui-surface-hover) !important;
+}
+
+aside nav button.active {
+  background-color: var(--ui-surface-hover) !important;
+  color: var(--ui-accent) !important;
+}
+
+body.light-theme aside nav button.active,
+html.light aside nav button.active {
+  background-color: #E0F2FE !important;
+  color: #0284C7 !important;
+  border: 1px solid #BAE6FD !important;
+}
+
+/* Canvas Workspace Grid & Scaled Viewport */
+.canvas-workspace {
+  background-color: var(--ui-bg-root);
+  background-image: 
+    radial-gradient(var(--canvas-dots) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(56, 189, 248, 0.03) 1.5px, transparent 1.5px);
+  background-size: 24px 24px, 72px 72px;
+  background-position: 0 0, 12px 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+#canvas-viewport-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 25px 60px -15px rgba(0, 0, 0, 0.8),
+    0 0 0 1px var(--ui-border-subtle),
+    0 0 40px var(--ui-accent-glow);
+  border-radius: 4px;
+}
+
+body.light-theme #canvas-viewport-wrapper,
+html.light #canvas-viewport-wrapper {
+  box-shadow: 
+    0 20px 45px -10px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 0 25px rgba(2, 132, 199, 0.08);
+}
+
+/* The Authentic Dimension Poster Container */
+#poster-canvas {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
+  font-family: var(--brand-font);
+  transform-origin: top left;
+  user-select: text;
+  flex-shrink: 0;
+}
+
+/* 9:16 Social Media Story Safe Zones Overlay */
+.safe-zone-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  display: none;
+}
+
+.show-safe-zones .safe-zone-overlay {
+  display: block;
+}
+
+.safe-zone-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 180px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(239, 68, 68, 0.12),
+    rgba(239, 68, 68, 0.12) 12px,
+    rgba(239, 68, 68, 0.22) 12px,
+    rgba(239, 68, 68, 0.22) 24px
+  );
+  border-bottom: 2px dashed rgba(239, 68, 68, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(239, 68, 68, 0.9);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.safe-zone-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(239, 68, 68, 0.12),
+    rgba(239, 68, 68, 0.12) 12px,
+    rgba(239, 68, 68, 0.22) 12px,
+    rgba(239, 68, 68, 0.22) 24px
+  );
+  border-top: 2px dashed rgba(239, 68, 68, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(239, 68, 68, 0.9);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+/* Profile Circle Mask Overlay */
+.profile-circle-mask {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  box-shadow: 0 0 0 9999px rgba(7, 11, 20, 0.8);
+  border-radius: 50%;
+  border: 4px solid var(--brand-accent);
+}
+
+.is-circle-preview .profile-circle-mask {
+  display: block;
+}
+
+/* Interactive Image Container inside Canvas */
+.poster-image-box {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-image-element {
+  max-width: none;
+  transform-origin: center center;
+  will-change: transform, filter;
+}
+
+/* Image Shadows & Accents */
+.has-image-shadow {
+  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.4));
+}
+
+.has-image-border {
+  outline: 6px solid var(--brand-accent);
+  outline-offset: 4px;
+}
+
+/* Tab Transitions */
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+  animation: tabFadeIn 0.2s ease-in-out;
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* General Inputs, Textareas, Selects */
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  background-color: var(--ui-input-bg) !important;
+  color: var(--ui-input-text) !important;
+  border: 1px solid var(--ui-input-border) !important;
+  transition: all 0.15s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--ui-accent) !important;
+  box-shadow: 0 0 0 2px var(--ui-accent-glow) !important;
+}
+
+/* Top Quick Aspect Ratio Bar */
+#top-quick-aspects {
+  background-color: var(--ui-surface) !important;
+  border-color: var(--ui-surface-border) !important;
+}
+
+#top-quick-aspects button {
+  background-color: transparent !important;
+  color: var(--ui-text-secondary) !important;
+}
+
+#top-quick-aspects button:hover {
+  background-color: var(--ui-surface-hover) !important;
+  color: var(--ui-text-primary) !important;
+}
+
+#top-quick-aspects button.active {
+  background-color: var(--ui-accent) !important;
+  color: #FFFFFF !important;
+}
+
+/* Header Buttons */
+#btn-toggle-theme,
+#btn-toggle-lang,
+#btn-save-preset,
+#btn-export-backup,
+label[for="import-backup-input"],
+#btn-flip-h,
+#btn-flip-v {
+  background-color: var(--ui-surface) !important;
+  color: var(--ui-text-primary) !important;
+  border: 1px solid var(--ui-surface-border) !important;
+}
+
+#btn-toggle-theme:hover,
+#btn-toggle-lang:hover,
+#btn-save-preset:hover,
+#btn-export-backup:hover,
+label[for="import-backup-input"]:hover,
+#btn-flip-h:hover,
+#btn-flip-v:hover {
+  background-color: var(--ui-surface-hover) !important;
+}
+
+#export-scale-select {
+  background-color: var(--ui-surface) !important;
+  color: var(--ui-text-primary) !important;
+  border-color: var(--ui-surface-border) !important;
+}
+
+/* Image Drop Zone & Transformation Box */
+#image-drop-zone {
+  background-color: var(--ui-surface) !important;
+  border-color: var(--ui-surface-border) !important;
+}
+
+#image-drop-zone:hover {
+  border-color: var(--ui-accent) !important;
+  background-color: var(--ui-surface-hover) !important;
+}
+
+#image-drop-zone p {
+  color: var(--ui-text-primary) !important;
+}
+
+#image-drop-zone p.opacity-70 {
+  color: var(--ui-text-secondary) !important;
+}
+
+#image-drop-zone div.border {
+  background-color: var(--ui-bg-panel) !important;
+  border-color: var(--ui-surface-border) !important;
+}
+
+/* Sliders Box */
+.space-y-3.p-4.rounded-2xl.border {
+  background-color: var(--ui-surface) !important;
+  border-color: var(--ui-surface-border) !important;
+}
+
+input[type="range"] {
+  background-color: var(--ui-surface-border);
+}
+
+.grid-cols-3 label {
+  background-color: var(--ui-bg-panel) !important;
+  border: 1px solid var(--ui-surface-border) !important;
+  color: var(--ui-text-primary) !important;
+}
+
+.grid-cols-3 label:hover {
+  background-color: var(--ui-surface-hover) !important;
+}
+
+/* Template Cards & Filter Chips */
+.template-card {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1.5px solid var(--ui-surface-border) !important;
+  background-color: var(--ui-surface-card) !important;
+  color: var(--ui-text-primary) !important;
+}
+.template-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ui-accent) !important;
+}
+.template-card.active {
+  border-color: var(--ui-accent) !important;
+  box-shadow: 0 0 15px var(--ui-accent-glow) !important;
+}
+
+.template-card h4 {
+  color: var(--ui-text-primary) !important;
+}
+.template-card span {
+  color: var(--ui-text-secondary) !important;
+}
+
+body.light-theme .template-card.active,
+html.light .template-card.active {
+  background-color: #F0F9FF !important;
+  border-color: #0284C7 !important;
+}
+
+.category-chip {
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  background: var(--ui-surface) !important;
+  color: var(--ui-text-secondary) !important;
+  border: 1px solid var(--ui-surface-border) !important;
+}
+
+.category-chip:hover {
+  background: var(--ui-surface-hover) !important;
+  color: var(--ui-text-primary) !important;
+}
+
+.category-chip.active {
+  background: var(--ui-accent) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ui-accent) !important;
+  box-shadow: 0 0 12px var(--ui-accent-glow);
+}
+
+/* Aspect Ratio Buttons (Tab 2) */
+#aspect-ratio-buttons button {
+  background-color: var(--ui-surface-card) !important;
+  border-color: var(--ui-surface-border) !important;
+  color: var(--ui-text-primary) !important;
+}
+
+#aspect-ratio-buttons button:hover {
+  border-color: var(--ui-accent) !important;
+}
+
+#aspect-ratio-buttons button h4 {
+  color: var(--ui-text-primary) !important;
+}
+
+#aspect-ratio-buttons button span {
+  color: var(--ui-text-secondary) !important;
+}
+
+#aspect-ratio-buttons button .font-mono {
+  background-color: var(--ui-surface) !important;
+  color: var(--ui-accent) !important;
+}
+
+#aspect-ratio-buttons button.active {
+  background-color: var(--ui-accent) !important;
+  border-color: var(--ui-accent) !important;
+}
+
+#aspect-ratio-buttons button.active h4,
+#aspect-ratio-buttons button.active span {
+  color: #FFFFFF !important;
+}
+
+#aspect-ratio-buttons button.active .font-mono {
+  background-color: rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+/* Presets List in Tab 4 */
+#presets-list-container > div {
+  background-color: var(--ui-surface-card) !important;
+  border-color: var(--ui-surface-border) !important;
+  color: var(--ui-text-primary) !important;
+}
+
+#presets-list-container h4 {
+  color: var(--ui-text-primary) !important;
+}
+
+#presets-list-container span {
+  color: var(--ui-text-secondary) !important;
+}
+
+#presets-list-container .border {
+  background-color: var(--ui-surface) !important;
+  border-color: var(--ui-surface-border) !important;
+}
+
+/* Workspace Toolbar */
+section > .glass-panel {
+  background: var(--ui-bg-panel) !important;
+  border-color: var(--ui-border-subtle) !important;
+  color: var(--ui-text-primary) !important;
+}
+
+section > .glass-panel span {
+  color: var(--ui-text-secondary) !important;
+}
+
+#btn-toggle-safe-zones {
+  background-color: var(--ui-surface) !important;
+  border-color: var(--ui-surface-border) !important;
+  color: var(--ui-text-primary) !important;
+}
+
+#btn-toggle-safe-zones:hover {
+  background-color: var(--ui-surface-hover) !important;
+}
+
+/* Zoom Controls Pill */
+.flex.items-center.gap-2.px-2\.5.py-1.rounded-xl.border {
+  background-color: var(--ui-surface) !important;
+  border-color: var(--ui-surface-border) !important;
+  color: var(--ui-text-primary) !important;
+}
+
+#btn-zoom-out,
+#btn-zoom-in,
+#btn-zoom-reset {
+  color: var(--ui-text-primary) !important;
+}
+
+#btn-zoom-out:hover,
+#btn-zoom-in:hover,
+#btn-zoom-reset:hover {
+  background-color: var(--ui-surface-hover) !important;
+}
+
+#zoom-percent-display {
+  color: var(--ui-accent) !important;
+}
+
+/* Toast Notification */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+html[dir="ltr"] #toast-container {
+  left: auto;
+  right: 24px;
+}
+
+.toast-msg {
+  pointer-events: auto;
+  background: var(--ui-bg-panel) !important;
+  border: 1px solid var(--ui-surface-border) !important;
+  color: var(--ui-text-primary) !important;
+  padding: 10px 18px;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideToast 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideToast {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Comprehensive Light Theme Overrides (Total Day Mode Polish)
+   ========================================================================== */
+body.light-theme,
+html.light body {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+
+body.light-theme header,
+html.light header {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-theme header h1,
+body.light-theme header span[data-i18n="appTitle"],
+html.light header h1,
+html.light header span[data-i18n="appTitle"] {
+  color: #0F172A !important;
+}
+
+body.light-theme header p,
+html.light header p {
+  color: #64748B !important;
+}
+
+/* Sidebar in Light Mode */
+body.light-theme aside,
+body.light-theme #sidebar-panel,
+html.light aside,
+html.light #sidebar-panel {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #0F172A !important;
+  box-shadow: -2px 0 12px rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light-theme aside nav,
+html.light aside nav {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+
+body.light-theme aside nav button,
+html.light aside nav button {
+  color: #64748B !important;
+}
+
+body.light-theme aside nav button:hover,
+html.light aside nav button:hover {
+  color: #0F172A !important;
+  background-color: #E2E8F0 !important;
+}
+
+body.light-theme aside nav button.active,
+html.light aside nav button.active {
+  background-color: #E0F2FE !important;
+  color: #0284C7 !important;
+  border-color: #BAE6FD !important;
+}
+
+body.light-theme .tab-content h3,
+body.light-theme .tab-content h4,
+html.light .tab-content h3,
+html.light .tab-content h4 {
+  color: #0F172A !important;
+}
+
+body.light-theme .tab-content p,
+body.light-theme .tab-content span,
+html.light .tab-content p,
+html.light .tab-content span {
+  color: #475569;
+}
+
+body.light-theme label,
+html.light label {
+  color: #334155 !important;
+}
+
+/* Light Mode Inputs, Textareas, Selects */
+body.light-theme input[type="text"],
+body.light-theme input[type="number"],
+body.light-theme textarea,
+body.light-theme select,
+html.light input[type="text"],
+html.light input[type="number"],
+html.light textarea,
+html.light select {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1px solid #CBD5E1 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light-theme input[type="text"]:focus,
+body.light-theme input[type="number"]:focus,
+body.light-theme textarea:focus,
+body.light-theme select:focus,
+html.light input[type="text"]:focus,
+html.light input[type="number"]:focus,
+html.light textarea:focus,
+html.light select:focus {
+  border-color: #0284C7 !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18) !important;
+}
+
+/* Top Quick Aspect Ratio Bar in Light Mode */
+body.light-theme #top-quick-aspects,
+html.light #top-quick-aspects {
+  background-color: #F1F5F9 !important;
+  border-color: #E2E8F0 !important;
+}
+
+body.light-theme #top-quick-aspects button,
+html.light #top-quick-aspects button {
+  color: #475569 !important;
+  background-color: transparent !important;
+}
+
+body.light-theme #top-quick-aspects button:hover,
+html.light #top-quick-aspects button:hover {
+  background-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+body.light-theme #top-quick-aspects button.active,
+html.light #top-quick-aspects button.active {
+  background-color: #0284C7 !important;
+  color: #FFFFFF !important;
+}
+
+/* Header Buttons in Light Mode */
+body.light-theme #btn-toggle-theme,
+body.light-theme #btn-toggle-lang,
+body.light-theme #btn-save-preset,
+body.light-theme #btn-export-backup,
+body.light-theme label[for="import-backup-input"],
+body.light-theme #btn-flip-h,
+body.light-theme #btn-flip-v,
+html.light #btn-toggle-theme,
+html.light #btn-toggle-lang,
+html.light #btn-save-preset,
+html.light #btn-export-backup,
+html.light label[for="import-backup-input"],
+html.light #btn-flip-h,
+html.light #btn-flip-v {
+  background-color: #F8FAFC !important;
+  color: #1E293B !important;
+  border-color: #CBD5E1 !important;
+}
+
+body.light-theme #btn-toggle-theme:hover,
+body.light-theme #btn-toggle-lang:hover,
+body.light-theme #btn-save-preset:hover,
+body.light-theme #btn-export-backup:hover,
+body.light-theme label[for="import-backup-input"]:hover,
+body.light-theme #btn-flip-h:hover,
+body.light-theme #btn-flip-v:hover,
+html.light #btn-toggle-theme:hover,
+html.light #btn-toggle-lang:hover,
+html.light #btn-save-preset:hover,
+html.light #btn-export-backup:hover,
+html.light label[for="import-backup-input"]:hover,
+html.light #btn-flip-h:hover,
+html.light #btn-flip-v:hover {
+  background-color: #E2E8F0 !important;
+}
+
+body.light-theme #export-scale-select,
+html.light #export-scale-select {
+  background-color: #FFFFFF !important;
+  color: #0284C7 !important;
+  border-color: #CBD5E1 !important;
+}
+
+/* Drop Zone in Light Mode */
+body.light-theme #image-drop-zone,
+html.light #image-drop-zone {
+  background-color: #F8FAFC !important;
+  border-color: #CBD5E1 !important;
+}
+
+body.light-theme #image-drop-zone:hover,
+html.light #image-drop-zone:hover {
+  border-color: #0284C7 !important;
+  background-color: #F0F9FF !important;
+}
+
+body.light-theme #image-drop-zone div.border,
+html.light #image-drop-zone div.border {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+}
+
+body.light-theme #image-drop-zone p,
+html.light #image-drop-zone p {
+  color: #334155 !important;
+}
+
+/* Sliders Box in Light Mode */
+body.light-theme .space-y-3.p-4.rounded-2xl.border,
+html.light .space-y-3.p-4.rounded-2xl.border {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+
+body.light-theme input[type="range"],
+html.light input[type="range"] {
+  background-color: #E2E8F0 !important;
+}
+
+body.light-theme .grid-cols-3 label,
+html.light .grid-cols-3 label {
+  background-color: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+}
+
+body.light-theme .grid-cols-3 label:hover,
+html.light .grid-cols-3 label:hover {
+  background-color: #F1F5F9 !important;
+}
+
+body.light-theme .grid-cols-3 label span,
+html.light .grid-cols-3 label span {
+  color: #334155 !important;
+}
+
+/* Template Cards in Light Mode */
+body.light-theme .template-card,
+html.light .template-card {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light-theme .template-card:hover,
+html.light .template-card:hover {
+  border-color: #38BDF8 !important;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1) !important;
+}
+
+body.light-theme .template-card.active,
+html.light .template-card.active {
+  border-color: #0284C7 !important;
+  background-color: #F0F9FF !important;
+}
+
+body.light-theme .template-card h4,
+html.light .template-card h4 {
+  color: #0F172A !important;
+}
+
+body.light-theme .template-card span,
+html.light .template-card span {
+  color: #64748B !important;
+}
+
+/* Category Chips in Light Mode */
+body.light-theme .category-chip,
+html.light .category-chip {
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+  color: #475569 !important;
+}
+
+body.light-theme .category-chip:hover,
+html.light .category-chip:hover {
+  background: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+body.light-theme .category-chip.active,
+html.light .category-chip.active {
+  background: #0284C7 !important;
+  color: #FFFFFF !important;
+  border-color: #0284C7 !important;
+}
+
+/* Aspect Ratio Buttons in Light Mode */
+body.light-theme #aspect-ratio-buttons button,
+html.light #aspect-ratio-buttons button {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light-theme #aspect-ratio-buttons button:hover,
+html.light #aspect-ratio-buttons button:hover {
+  border-color: #38BDF8 !important;
+}
+
+body.light-theme #aspect-ratio-buttons button.active,
+html.light #aspect-ratio-buttons button.active {
+  background-color: #0284C7 !important;
+  border-color: #0284C7 !important;
+}
+
+body.light-theme #aspect-ratio-buttons button.active h4,
+body.light-theme #aspect-ratio-buttons button.active span,
+html.light #aspect-ratio-buttons button.active h4,
+html.light #aspect-ratio-buttons button.active span {
+  color: #FFFFFF !important;
+}
+
+body.light-theme #aspect-ratio-buttons button h4,
+html.light #aspect-ratio-buttons button h4 {
+  color: #0F172A !important;
+}
+
+body.light-theme #aspect-ratio-buttons button span,
+html.light #aspect-ratio-buttons button span {
+  color: #64748B !important;
+}
+
+body.light-theme #aspect-ratio-buttons button .font-mono,
+html.light #aspect-ratio-buttons button .font-mono {
+  background-color: #F1F5F9 !important;
+  color: #0284C7 !important;
+}
+
+body.light-theme #aspect-ratio-buttons button.active .font-mono,
+html.light #aspect-ratio-buttons button.active .font-mono {
+  background-color: rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+/* Presets List in Tab 4 Light Mode */
+body.light-theme #presets-list-container > div,
+html.light #presets-list-container > div {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light-theme #presets-list-container h4,
+html.light #presets-list-container h4 {
+  color: #0F172A !important;
+}
+
+body.light-theme #presets-list-container span,
+html.light #presets-list-container span {
+  color: #64748B !important;
+}
+
+body.light-theme #presets-list-container .border,
+html.light #presets-list-container .border {
+  background-color: #F8FAFC !important;
+  border-color: #E2E8F0 !important;
+}
+
+/* Workspace Toolbar in Light Mode */
+body.light-theme section,
+html.light section {
+  background-color: #F1F5F9 !important;
+}
+
+body.light-theme section > .glass-panel,
+html.light section > .glass-panel {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #0F172A !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-theme section > .glass-panel span,
+html.light section > .glass-panel span {
+  color: #475569 !important;
+}
+
+body.light-theme #btn-toggle-safe-zones,
+html.light #btn-toggle-safe-zones {
+  background-color: #F8FAFC !important;
+  border-color: #CBD5E1 !important;
+  color: #334155 !important;
+}
+
+body.light-theme #btn-toggle-safe-zones:hover,
+html.light #btn-toggle-safe-zones:hover {
+  background-color: #E2E8F0 !important;
+}
+
+body.light-theme .flex.items-center.gap-2.px-2\.5.py-1.rounded-xl.border,
+html.light .flex.items-center.gap-2.px-2\.5.py-1.rounded-xl.border {
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  color: #334155 !important;
+}
+
+body.light-theme #btn-zoom-out,
+body.light-theme #btn-zoom-in,
+body.light-theme #btn-zoom-reset,
+html.light #btn-zoom-out,
+html.light #btn-zoom-in,
+html.light #btn-zoom-reset {
+  color: #334155 !important;
+}
+
+body.light-theme #btn-zoom-out:hover,
+body.light-theme #btn-zoom-in:hover,
+body.light-theme #btn-zoom-reset:hover,
+html.light #btn-zoom-out:hover,
+html.light #btn-zoom-in:hover,
+html.light #btn-zoom-reset:hover {
+  background-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+body.light-theme #zoom-percent-display,
+html.light #zoom-percent-display {
+  color: #0284C7 !important;
+}
+
+/* Clean border overrides */
+body.light-theme .border-b,
+body.light-theme .border-t,
+body.light-theme .border-l,
+body.light-theme .border-r,
+body.light-theme .border,
+html.light .border-b,
+html.light .border-t,
+html.light .border-l,
+html.light .border-r,
+html.light .border {
+  border-color: #E2E8F0 !important;
+}
