@@ -1,38 +1,38 @@
-# Smart Brand Poster Studio
+# استوديو البوسترات الذكي
 
-**Set your brand once. Generate social media posters forever.**
+**اضبط هويتك مرة واحدة، وولّد بوسترات السوشيال ميديا للأبد.**
 
-[English](README.md) | [العربية](README.ar.md)
+[النسخة التفصيلية](README.ar.md)
 
-![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![Made with: Vanilla JS](https://img.shields.io/badge/made%20with-vanilla%20JS-F7DF1E?logo=javascript&logoColor=black)
-![Works offline](https://img.shields.io/badge/works-offline-blue)
-![Languages: AR | EN](https://img.shields.io/badge/UI-Arabic%20%7C%20English-orange)
+![الرخصة: MIT](https://img.shields.io/badge/license-MIT-green)
+![مبني بـ Vanilla JS](https://img.shields.io/badge/made%20with-vanilla%20JS-F7DF1E?logo=javascript&logoColor=black)
+![يشتغل بدون إنترنت](https://img.shields.io/badge/works-offline-blue)
+![الواجهة: عربي | إنجليزي](https://img.shields.io/badge/UI-Arabic%20%7C%20English-orange)
 
-A client-side web app that turns your brand kit (logo, colors, fonts, contact details) into ready-to-post designs for every social media size. Everything runs in your browser. Nothing is uploaded.
+تطبيق ويب بيشتغل كله في المتصفح، بيحول هوية علامتك (الشعار، الألوان، الخطوط، بيانات التواصل) لتصاميم جاهزة للنشر بكل مقاسات السوشيال ميديا. كل شيء بيتم في متصفحك، ولا شيء بيترفع لأي سيرفر.
 
-**[Live demo](https://abdulrahman010402.github.io/smart-brand-poster-studio/)**
+**[تجربة مباشرة](https://abdulrahman010402.github.io/smart-brand-poster-studio/)**
 
-![Arabic dark mode](screenshots/ar-dark.svg)
+![الوضع الداكن بالعربي](screenshots/ar-dark.svg)
 
-| English, dark | English, light |
+| إنجليزي، داكن | إنجليزي، فاتح |
 |---|---|
-| ![English dark](screenshots/en-dark.svg) | ![English light](screenshots/en-light.svg) |
+| ![إنجليزي داكن](screenshots/en-dark.svg) | ![إنجليزي فاتح](screenshots/en-light.svg) |
 
-## Features
+## المميزات
 
-- **Brand kit:** save logo, name, tagline, colors, fonts and contact info once. They apply to every template.
-- **8 templates:** product offer, event, ID card, quote, restaurant, announcement, job hiring, greetings.
-- **Many sizes:** 4:5, 1:1, 9:16 stories (with safe zones), 16:9, Twitter 3:1, LinkedIn 4:1, Pinterest 2:3, round avatar, and custom pixel sizes.
-- **Image editor:** zoom, pan, rotate, flip, brightness, contrast, drag and drop, paste with `Ctrl + V`.
-- **Export:** PNG, JPG or WebP at 1x, 2x or 3x (print ready).
-- **Local storage:** drafts and favorites are saved in IndexedDB. Back up and restore with a `brand_backup.json` file.
-- **Bilingual and themed:** full Arabic (RTL) and English (LTR) interfaces, dark and light modes.
-- **Offline:** fonts and libraries are bundled in the project.
+- **هوية العلامة:** احفظ الشعار والاسم والعبارة والألوان والخطوط وبيانات التواصل مرة واحدة، وبتتطبق على كل القوالب.
+- **8 قوالب:** عرض منتج، فعالية، بطاقة تعريف، اقتباس، مطعم، إعلان، وظائف، تهنئة.
+- **مقاسات كثيرة:** 4:5، 1:1، ستوري 9:16 (مع مناطق الأمان)، 16:9، تويتر 3:1، لينكدإن 4:1، بينتريست 2:3، صورة دائرية، ومقاسات مخصصة بالبكسل.
+- **محرر الصور:** تكبير، تحريك، تدوير، قلب، سطوع، تباين، سحب وإفلات، ولصق بـ `Ctrl + V`.
+- **التصدير:** PNG أو JPG أو WebP بدقة 1x أو 2x أو 3x (جاهز للطباعة).
+- **تخزين محلي:** المسودات والمفضلات بتتحفظ في IndexedDB. نسخ احتياطي واستعادة بملف `brand_backup.json`.
+- **ثنائي اللغة وبأوضاع مختلفة:** واجهة عربية كاملة (من اليمين لليسار) وإنجليزية (من اليسار لليمين)، مع الوضع الداكن والفاتح.
+- **بدون إنترنت:** الخطوط والمكتبات مدمجة في المشروع.
 
-## Run it locally
+## التشغيل محلياً
 
-You need [Node.js](https://nodejs.org) 18 or newer.
+محتاج [Node.js](https://nodejs.org) نسخة 18 أو أحدث.
 
 ```bash
 git clone https://github.com/abdulrahman010402/smart-brand-poster-studio.git
@@ -40,42 +40,42 @@ cd smart-brand-poster-studio
 npm start
 ```
 
-Then open <http://127.0.0.1:3000>. `npm start` runs `node server.js`. You can change the port with `PORT=4000 npm start`.
+بعدها افتح <http://127.0.0.1:3000>. الأمر `npm start` بيشغّل `node server.js`. تقدر تغيّر المنفذ بـ `PORT=4000 npm start`.
 
-No Node? Open `index.html` directly in a browser. Most features work, but a local server is more reliable for fonts and storage.
+ما عندك Node؟ افتح `index.html` مباشرة في المتصفح. أغلب المميزات بتشتغل، لكن السيرفر المحلي أضمن للخطوط والتخزين.
 
-## Deploy on GitHub Pages
+## النشر على GitHub Pages
 
-1. Go to **Settings > Pages** in your repository.
-2. Under **Source**, choose **Deploy from a branch**, then branch `main` and folder `/ (root)`.
-3. Save. The site goes live in about a minute.
+1. اذهب إلى **Settings > Pages** في المستودع.
+2. تحت **Source** اختر **Deploy from a branch**، ثم الفرع `main` والمجلد `/ (root)`.
+3. احفظ. الموقع بيشتغل بعد حوالي دقيقة.
 
-## Tech stack
+## التقنيات المستخدمة
 
-- HTML5 and vanilla JavaScript (ES6+)
-- Tailwind CSS (bundled) and CSS variables for themes
-- IndexedDB for local storage
-- [html-to-image](https://github.com/bubkoo/html-to-image) for export
+- HTML5 وJavaScript الصافي (ES6+)
+- Tailwind CSS (مدمج) ومتغيرات CSS للأوضاع
+- IndexedDB للتخزين المحلي
+- [html-to-image](https://github.com/bubkoo/html-to-image) للتصدير
 
-## Project structure
+## هيكل المشروع
 
 ```
-index.html        app shell
-css/              styles and bundled font faces
-fonts/            offline .woff2 fonts
+index.html        هيكل التطبيق
+css/              الأنماط وخطوط الويب المدمجة
+fonts/            خطوط woff2 للعمل بدون إنترنت
 js/
-  app.js          main app logic and UI
-  templates.js    the 8 poster templates
-  db.js           IndexedDB storage
-  export.js       image export
-  i18n.js         Arabic / English texts
-libs/             bundled third-party libraries
-docs/             product requirements and discovery notes
-*.pdf             business requirements document (Arabic)
-screenshots/      images used in this README
-server.js         tiny local static server
+  app.js          منطق التطبيق والواجهة
+  templates.js    القوالب الثمانية
+  db.js           التخزين في IndexedDB
+  export.js       تصدير الصور
+  i18n.js         النصوص العربية والإنجليزية
+libs/             المكتبات الخارجية المدمجة
+docs/             متطلبات المنتج وملاحظات الاستكشاف
+*.pdf             وثيقة متطلبات العمل (بالعربي)
+screenshots/      الصور المستخدمة في هذا الملف
+server.js         سيرفر ثابت محلي صغير
 ```
 
-## License
+## الرخصة
 
-[MIT](LICENSE) © 2026 Abdulrahman Mohammed
+[MIT](LICENSE) © 2026 عبدالرحمن محمد
