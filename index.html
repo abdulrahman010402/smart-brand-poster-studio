@@ -25,6 +25,28 @@
 
   <!-- Custom Dark & Light Theme Stylesheet -->
   <link rel="stylesheet" href="css/style.css?v=2.3">
+  <style>
+    .product-jump{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:38px;padding:0 10px;border-radius:10px;background:#9d4dff;color:#fff;font-size:12px;font-weight:800;text-decoration:none}
+    .product-jump .en-label,html[lang=en] .product-jump .ar-label{display:none}
+    html[lang=en] .product-jump .en-label{display:inline}
+    .product-jump:focus-visible{outline:2px solid #00e5ff;outline-offset:2px}
+    @media(max-width:767px){
+      body{height:auto!important;min-height:100dvh;overflow:visible!important}
+      body>header{height:auto!important;min-height:64px;flex-wrap:wrap;gap:8px;padding:8px 12px!important}
+      body>header>div:last-child{flex-wrap:wrap;max-width:100%}
+      body>header button,body>header select,.product-jump{min-height:44px}
+      #btn-save-preset,#btn-toggle-safe-zones{display:flex;min-height:40px}
+      #app-container{display:flex;flex-direction:column;overflow:visible;min-width:0}
+      #sidebar-panel{width:100%;border-inline-start:0}
+      #app-container>section{height:auto;flex:auto;min-width:0}
+      #app-container>section>div:first-child{padding-inline:10px;gap:5px}
+      #app-container>section>div:first-child>div:first-child{gap:5px}
+      #app-container>section>div:first-child [data-i18n=liveBadge]{display:none}
+      #canvas-workspace{height:clamp(340px,75dvh,640px);flex:auto}
+      #canvas-viewport-wrapper{flex-shrink:0}
+      #sidebar-panel input:not([type=range]),#sidebar-panel textarea,#sidebar-panel select{font-size:16px}
+    }
+  </style>
 </head>
 <body class="flex flex-col h-screen overflow-hidden">
 
@@ -69,6 +91,7 @@
     <!-- Right Controls: Language, Theme, Scale & Exports -->
     <div class="flex items-center gap-2 sm:gap-3">
       
+      <a class="product-jump" href="jrabino.html"><span class="ar-label">استوديو جرابينو</span><span class="en-label">Jrabino Studio</span></a>
       <!-- Theme Switcher (Dark / Light) -->
       <button id="btn-toggle-theme" class="px-3 py-1.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 transition btn-press" title="التبديل بين الوضع الداكن والفاتح">
         <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>

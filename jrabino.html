@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0714">
+<meta name="description" content="مساحة جرابينو لإدارة مسودات المنتجات وتجهيز البوسترات والكابشن قبل النشر.">
+<title>جرابينو | استوديو المنتجات</title>
+<link rel="stylesheet" href="css/fonts.css?v=2.3">
+<link rel="stylesheet" href="jrabino.css">
+<script type="module" src="jrabino.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#studio">انتقل للاستوديو</a>
+<header class="top"><a class="brand" href="jrabino.html"><span class="mark" aria-hidden="true">J</span><span>جرابينو<small dir="ltr">JRABINO STUDIO</small></span></a><a class="back" href="index.html">محرّر الهوية العام ↗</a></header>
+<main id="studio">
+<section class="hero" aria-labelledby="studio-title"><p class="eyebrow">مساحة المنتجات / 01</p><h1 id="studio-title">جهّز منتجك <span>للنشر.</span></h1><p>من صور المنتج ومواصفاته إلى بوستر، ستوري، وكابشن لكل منصة. راجع الحزمة وانشرها بنفسك.</p><span class="private">الصور والمسودات محفوظة في متصفحك</span></section>
+<div class="layout">
+<div class="editor">
+<section class="panel library" aria-labelledby="library-title"><div class="heading"><div><p class="eyebrow">المكتبة المحلية</p><h2 id="library-title">مسودات المنتجات</h2></div><button type="button" id="new" class="sub">+ منتج جديد</button></div><label for="drafts" class="sr-only">اختر مسودة</label><select id="drafts"><option value="">مسودة جديدة</option></select><p id="save-state" class="hint" role="status">جارٍ تحميل المسودات…</p></section>
+<section class="panel" aria-labelledby="editor-title"><div class="heading"><div><p class="eyebrow">01 / التحرير</p><h2 id="editor-title">بيانات المنتج</h2></div><label class="state">الحالة <select id="state" aria-label="حالة المنتج"><option value="draft">مسودة</option><option value="ready">جاهز للنشر</option><option value="published">نشرته بنفسي</option><option value="sold">تم البيع</option></select></label></div>
+<form id="product" autocomplete="off"><div class="fields" id="basics"></div><details><summary>مواصفات الموبايل والهاشتاقات</summary><p class="hint">اكتب المواصفات الفعلية للمنتج فقط. الحقول الفاضية ما بتظهر في البوسترات أو النصوص.</p><div class="fields" id="specs"></div></details></form></section>
+<section class="panel" aria-labelledby="photo-title"><div class="heading"><div><p class="eyebrow">02 / الصور</p><h2 id="photo-title">صور المنتج</h2></div><span id="photo-count" class="badge" dir="ltr">0 / 4</span></div><label class="uploader" for="photos"><span class="upload-icon" aria-hidden="true">↑</span><strong>أضف صور المنتج</strong><small>حتى ٤ صور · JPEG / PNG / WebP</small></label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only"><div class="photos" id="photo-list"></div><p class="hint">التفريغ اختياري ويشتغل على جهازك. لو ملفات الأداة ما محمّلة، التفريغ يحتاج إنترنت وبيانات إضافية. الصور نفسها ما بتترفع؛ ممكن تواصل بالأصل لو التفريغ ما اشتغل.</p><div id="photo-state" role="status" class="hint"></div></section>
+<div class="actions"><button id="save" class="primary" type="button" disabled>حفظ المسودة</button><button id="delete" class="danger" type="button" hidden>حذف المسودة</button><a class="review" href="#publish">راجع حزمة النشر ↓</a></div>
+</div>
+<section class="panel publish" id="publish" aria-labelledby="publish-title"><div class="heading"><div><p class="eyebrow">03 / المعاينة والتصدير</p><h2 id="publish-title">حزمة النشر</h2></div><span class="badge">نشر يدوي</span></div>
+<div class="segments" id="preview-choices" role="group" aria-label="مقاس المعاينة"><button type="button" data-picture="post" aria-pressed="true">بوست <bdi>4:5</bdi></button><button type="button" data-picture="story" aria-pressed="false">ستوري <bdi>9:16</bdi></button></div>
+<div class="preview"><canvas id="poster" width="1080" height="1350" role="img" aria-label="معاينة بوستر المنتج"></canvas></div>
+<p id="export-note" class="hint"></p>
+<div class="exports"><button id="download-post" type="button">بوست PNG</button><button id="download-story" type="button">ستوري PNG</button><button id="download-pack" class="primary" type="button">تنزيل الحزمة ZIP</button></div>
+<p id="export-state" class="hint" role="status"></p>
+<div class="copy-area"><h3>النصوص الجاهزة للنسخ</h3><p class="hint">راجع النص قبل النشر على صفحة المتجر والمنصة المناسبة.</p><div class="segments captions" id="caption-choices" role="group" aria-label="المنصة"><button data-caption="facebook" type="button" aria-pressed="true">فيسبوك</button><button data-caption="instagram" type="button" aria-pressed="false">إنستغرام</button><button data-caption="threads" type="button" aria-pressed="false">ثريدز</button><button data-caption="story" type="button" aria-pressed="false">ستوري</button></div><label for="caption" class="sr-only">نص النشر</label><textarea id="caption" rows="6" readonly></textarea><div class="copy-foot"><button type="button" id="copy">نسخ النص</button><span id="caption-count" class="hint"></span></div></div>
+</section>
+</div>
+</main>
+<footer>J R A B I N O / STUDIO <span>مدخل واحد. حزمة جاهزة للمراجعة.</span></footer>
+</body>
+</html>

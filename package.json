@@ -4,7 +4,8 @@
   "description": "Offline, bilingual (Arabic/English) social media poster generator with a reusable brand kit.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test jrabino.test.mjs"
   },
   "engines": {
     "node": ">=18"
